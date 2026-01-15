@@ -3,5 +3,5 @@ class Dog < ApplicationRecord
     validates :image, presence: true
     validates :difficulty, presence: true
 
-    enum defficulty: { beginner: 0, intermediate: 1, advanced: 2 }
+    enum difficulty: { beginner: 0, intermediate: 1, advanced: 2 }
 end

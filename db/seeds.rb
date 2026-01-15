@@ -38,7 +38,7 @@ beginner_dogs = [
     { name: "ジャック・ラッセル・テリア", image: "jack_russell_terrier.jpg", difficulty: :beginner },
     { name: "ペキニーズ", image: "pekingese.jpg", difficulty: :beginner },
 ]
-
+Dog.create!(beginner_dogs)
 
 # 中級
 intermediate_dogs = [
@@ -64,6 +64,8 @@ intermediate_dogs = [
 
 ]
 
+Dog.create!(intermediate_dogs)
+
 # 上級
 advanced_dogs = [
     { name: "コモンドール", image: "komondor.jpg", difficulty: :advanced },
@@ -85,3 +87,5 @@ advanced_dogs = [
     { name: "ウィペット", image: "whippet.jpg", difficulty: :advanced },
 
 ]
+Dog.create!(advanced_dogs)
+puts "Seeded #{Dog.count} dogs."
