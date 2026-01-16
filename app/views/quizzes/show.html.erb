@@ -1,0 +1,15 @@
+<div class="quiz-container">
+  <h1>この犬種は何でしょう？</h1>
+
+  <!-- 犬の画像を表示 -->
+  <div class="quiz-image">
+    <%= image_tag "dogs/#{@correct_dog.image}", alt: "この犬種は？", class: "dog-image" %>
+  </div>
+
+  <!-- 選択肢は犬種名のみ表示 -->
+  <div class="choices">
+    <% @choices.each do |dog| %>
+      <%= button_to dog.name, check_answer_path(dog_id: dog.id), method: :post, class: "choice-button" %>
+    <% end %>
+  </div>
+</div>
