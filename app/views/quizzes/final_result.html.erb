@@ -1,15 +1,36 @@
- <div class="quiz-container">
-    <h1>クイズ終了！</h1>
-
-    <div class="text-center my-8">
-      <p class="text-4xl font-bold mb-4">
-       <%= @correct_count %>点 / <%= @total_questions %>問
-    </p>
-    <p class="text-2xl text-blue-600 font-semibold">
-      <%= @message %>
-    </p>
+<div class="result-wrapper <%= @result_style[:effect] %>">
+  <!-- 大きなアイコン表示 -->
+  <div class="result-icon-big">
+    <%= @result_style[:icon] %>
   </div>
-
-    <div class="text-center">
-      <%= link_to 'トップに戻る', quizzes_top_path, class: 'choice-button' %>
+  
+  <div class="result-header">
+    <h1 class="result-title">クイズ終了！</h1>
+    <div class="result-decoration">🐾 🐾 🐾</div>
+  </div>
+  
+  <div class="text-center my-8">
+    <!-- スコアカード -->
+    <div class="score-card <%= @result_style[:color] %>">
+      <div class="score-label">あなたのスコア</div>
+      <p class="score-display">
+        <span class="score-number"><%= @correct_count %></span>
+        <span class="score-divider">/</span>
+        <span class="score-total"><%= @total_questions %></span>
+      </p>
+      <div class="score-unit">問正解</div>
     </div>
+    
+    <!-- メッセージカード -->
+    <div class="message-card <%= @result_style[:color] %>">
+      <p class="result-message-text">
+        <%= @message %>
+      </p>
+    </div>
+  </div>
+  
+  <!-- 次のアクションボタン -->
+  <div class="action-buttons">
+    <%= link_to 'トップに戻る', root_path, class: 'btn btn-home' %>
+  </div>
+</div>

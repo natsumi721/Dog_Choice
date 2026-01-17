@@ -96,6 +96,20 @@ body {
   box-shadow: 0 4px 15px rgba(255, 154, 118, 0.4);
   position: relative;
   overflow: hidden;
+  
+  // 追加: ボタンの幅を統一
+  width: 100%;
+  max-width: 400px;
+  min-height: 60px;  // 最小の高さを確保
+  display: flex;
+  align-items: center;  // 垂直方向に中央寄せ
+  justify-content: center;  // 水平方向に中央寄せ
+  margin: 10px auto;
+  text-align: center;
+  
+  // 追加: 長い文字を折り返す
+  word-wrap: break-word;
+  line-height: 1.4;  // 行間を調整
 
   // ホバー時のエフェクト
   &:hover {
@@ -245,3 +259,479 @@ body {
 }
 
   
+// 全体のラッパー
+.result-wrapper {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(to bottom, #ffecd2 0%, #fcb69f 100%);
+  animation: fadeIn 0.5s ease-out;
+  
+  // 満点時の特別演出
+  &.perfect {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+    
+    // キラキラエフェクト
+    &::before {
+      content: '✨';
+      position: absolute;
+      font-size: 3rem;
+      animation: sparkle 2s ease-in-out infinite;
+      top: 10%;
+      left: 10%;
+    }
+    
+    &::after {
+      content: '✨';
+      position: absolute;
+      font-size: 3rem;
+      animation: sparkle 2s ease-in-out infinite 1s;
+      bottom: 10%;
+      right: 10%;
+    }
+  }
+  
+  // 高得点時
+  &.great {
+    background: linear-gradient(to bottom, #fddb92 0%, #d1fdff 100%);
+  }
+  
+  // 中得点時
+  &.good {
+    background: linear-gradient(to bottom, #a8edea 0%, #fed6e3 100%);
+  }
+  
+  // 低得点時
+  &.tryagain {
+    background: linear-gradient(to bottom, #e0c3fc 0%, #8ec5fc 100%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+// 大きなアイコン
+.result-icon-big {
+  text-align: center;
+  font-size: 8rem;
+  margin-bottom: 20px;
+  animation: iconDrop 1s ease-out;
+  
+  .perfect & {
+    animation: iconDrop 1s ease-out, iconPulse 2s ease-in-out 1s infinite;
+  }
+}
+
+@keyframes iconDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) rotate(-180deg) scale(0);
+  }
+  60% {
+    transform: translateY(20px) rotate(10deg) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+// ヘッダー
+.result-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: slideDown 0.6s ease-out 0.3s both;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #333;
+  text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.5);
+  margin-bottom: 15px;
+  
+  .perfect & {
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.result-decoration {
+  font-size: 2rem;
+  letter-spacing: 20px;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+// スコアカード
+.score-card {
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  margin: 0 auto 30px;
+  animation: scaleIn 0.6s ease-out 0.6s both;
+  position: relative;
+  overflow: hidden;
+  
+  // 満点時の特別スタイル
+  &.perfect {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      animation: shine 3s infinite;
+    }
+  }
+  
+  // 高得点時
+  &.great {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+  }
+  
+  // 中得点時
+  &.good {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  }
+  
+  // 低得点時
+  &.beginner {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.score-label {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+  font-weight: 600;
+  
+  .perfect &,
+  .great & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.score-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.score-number {
+  font-size: 6rem;
+  font-weight: 900;
+  color: #ff6b6b;
+  line-height: 1;
+  animation: numberPop 0.8s ease-out 0.9s both;
+  
+  .perfect & {
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  }
+  
+  .great & {
+    color: white;
+  }
+  
+  .good & {
+    color: #667eea;
+  }
+  
+  .beginner & {
+    color: #764ba2;
+  }
+}
+
+@keyframes numberPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.score-divider {
+  font-size: 3rem;
+  color: #999;
+  
+  .perfect &,
+  .great & {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.score-total {
+  font-size: 3rem;
+  color: #999;
+  font-weight: 600;
+  
+  .perfect &,
+  .great & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.score-unit {
+  font-size: 1.5rem;
+  color: #666;
+  font-weight: 600;
+  margin-top: 10px;
+  
+  .perfect &,
+  .great & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+// メッセージカード
+.message-card {
+  background: white;
+  color: #333;
+  padding: 30px 40px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.6s ease-out 1.2s both;
+  border: 3px solid transparent;
+  
+  &.perfect {
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    color: white;
+    border-color: #ffd700;
+    animation: slideUp 0.6s ease-out 1.2s both, glow 2s ease-in-out 1.8s infinite;
+  }
+  
+  &.great {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+  
+  &.good {
+    background: #667eea;
+    color: white;
+  }
+  
+  &.beginner {
+    background: white;
+    border-color: #8ec5fc;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 50px rgba(255, 215, 0, 0.8);
+  }
+}
+
+.result-message-text {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: none;
+  
+  .perfect &,
+  .great &,
+  .good & {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// アクションボタン
+.action-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 50px;
+  animation: fadeIn 0.6s ease-out 1.5s both;
+}
+
+.btn {
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  
+  &:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+}
+
+.btn-home {
+  background: white;
+  color: #667eea;
+  border: 3px solid #667eea;
+  
+  &:hover {
+    background: #667eea;
+    color: white;
+  }
+}
+
+// レスポンシブ対応
+@media (max-width: 768px) {
+  .result-wrapper {
+    padding: 20px 15px;
+  }
+  
+  .result-icon-big {
+    font-size: 5rem;
+  }
+  
+  .result-title {
+    font-size: 2rem;
+  }
+  
+  .result-decoration {
+    font-size: 1.5rem;
+    letter-spacing: 10px;
+  }
+  
+  .score-card {
+    padding: 30px 20px;
+  }
+  
+  .score-number {
+    font-size: 4rem;
+  }
+  
+  .score-divider,
+  .score-total {
+    font-size: 2rem;
+  }
+  
+  .score-unit {
+    font-size: 1.2rem;
+  }
+  
+  .message-card {
+    padding: 20px 25px;
+  }
+  
+  .result-message-text {
+    font-size: 1.5rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 20px;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+  }
+}
