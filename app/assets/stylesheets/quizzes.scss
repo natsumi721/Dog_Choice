@@ -1,0 +1,162 @@
+// ========================================
+// 🐾 犬クイズアプリのデザイン
+// ========================================
+
+// Google Fontsから可愛いフォントを読み込み
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+
+// 配色設定
+$primary-color: #ff9a76; // コーラルオレンジ
+$secondary-color: #ffd89b; // 優しい黄色
+$accent-color: #a18167; // ブラウン
+$bg-color: #fff8f0; // クリーム色
+$text-color: #5d4e37; // ダークブラウン
+$button-hover: #ff7f50; // ホバー時のオレンジ
+
+// 全体のスタイル
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, $bg-color 0%, #ffe4d1 100%);
+  color: $text-color;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 20px;
+}
+
+// クイズコンテナ
+.quiz-container {
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 0.6s ease-in;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: $accent-color;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+
+    // タイトルの下に肉球マーク
+    &::after {
+      content: '🐾';
+      display: block;
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+  }
+}
+
+// 犬の画像エリア
+.quiz-image {
+  margin-bottom: 30px;
+
+  .dog-image {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+// 選択肢のボタンエリア
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+// ボタンのスタイル
+.choice-button {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 154, 118, 0.4);
+  position: relative;
+  overflow: hidden;
+
+  // ホバー時のエフェクト
+  &:hover {
+    background: linear-gradient(135deg, $button-hover 0%, $primary-color 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 127, 80, 0.5);
+  }
+
+  // クリック時のエフェクト
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 154, 118, 0.3);
+  }
+
+  // 肉球アイコンを追加
+  &::before {
+    content: '🐾';
+    position: absolute;
+    left: 10px;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// フェードインアニメーション
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// レスポンシブ対応
+@media (max-width: 768px) {
+  .quiz-container {
+    padding: 30px 20px;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .quiz-image .dog-image {
+    height: 300px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-button {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+}
