@@ -1,0 +1,9 @@
+<div class="quiz-container">
+    <h1>🐾Dog Choice Quiz🐾</h1>
+    
+    <div class="level-buttons">
+        <%= link_to "初級編", quiz_path(difficulty: :beginner), class: "level-button beginner" %>
+        <%= link_to "中級編", quiz_path(difficulty: :intermediate), class: "level-button intermediate" %>
+        <%= link_to "上級編", quiz_path(difficulty: :advanced), class: "level-button advanced" %>
+    </div>
+</div>

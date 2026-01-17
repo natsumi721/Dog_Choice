@@ -124,6 +124,89 @@ body {
     opacity: 1;
   }
 }
+// ========================================
+// トップページ用のスタイル
+// ========================================
+.top-container {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.app-title {
+  font-size: 3rem;
+  margin-bottom: 60px;
+  color: #333;
+}
+
+.level-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.level-button {
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border: 3px solid #fff;
+}
+
+.level-button::before {
+  content: '🐾';
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.4s;
+}
+
+.level-button:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.level-button:hover::before {
+  opacity: 1;
+  top: -20px;
+}
+
+/* 初級編 - 優しいパステルカラー */
+.level-button.beginner {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4);
+}
+
+.level-button.beginner:hover {
+  box-shadow: 0 6px 30px rgba(168, 237, 234, 0.6);
+}
+
+/* 中級編 - 少し濃いめのパステル */
+.level-button.intermediate {
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  box-shadow: 0 4px 15px rgba(251, 194, 235, 0.4);
+}
+
+.level-button.intermediate:hover {
+  box-shadow: 0 6px 30px rgba(251, 194, 235, 0.6);
+}
+
+/* 上級編 - 鮮やかなピンク */
+.level-button.advanced {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+}
+
+.level-button.advanced:hover {
+  box-shadow: 0 6px 30px rgba(240, 147, 251, 0.6);
+}
 
 // フェードインアニメーション
 @keyframes fadeIn {
@@ -160,3 +243,5 @@ body {
     padding: 12px 15px;
   }
 }
+
+  
