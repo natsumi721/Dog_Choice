@@ -1,0 +1,11 @@
+<div class="quiz-container">
+  <h1><%= @message %></h1>
+  
+  <div class="text-center my-6">
+    <p class="text-2xl font-bold">
+      現在の得点: <%= @correct_count %>点 / <%= @question_count %>問
+    </p>
+  </div>
+
+  <%= link_to '次の問題へ', quiz_path, class: 'choice-button' %>
+</div>
