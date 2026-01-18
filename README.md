@@ -26,13 +26,6 @@ https://dogchoice.fly.dev/
 ### その他
 - Git / GitHub
 
-## 📸 デモ
-### トップページ
-(ここにスクリーンショットを追加予定)
-
-### クイズ画面
-(ここにスクリーンショットを追加予定)
-
 ## 💡 工夫した点
 ### 1. レスポンシブデザイン
 スマホでも快適に操作できるよう、レスポンシブデザインを採用しました。
@@ -43,28 +36,3 @@ https://dogchoice.fly.dev/
 ### 3. Fly.ioでのデプロイ
 本番環境にデプロイすることで、誰でもアクセスできるようにしました。
 
-## 🚀 今後の展望
-- ユーザー登録・ログイン機能の追加
-- スコア機能の実装
-- 難易度選択機能の追加
-- お気に入り機能の実装
-
-## 🔧 セットアップ方法
-```bash
-# リポジトリをクローン
-git clone https://github.com/あなたのユーザー名/DogChoice.git
-
-# ディレクトリに移動
-cd DogChoice
-
-# Dockerコンテナを起動
-docker compose up
-
-# データベースを作成
-docker compose exec web rails db:create
-
-# マイグレーションを実行
-docker compose exec web rails db:migrate
-
-# シードデータを投入
-docker compose exec web rails db:seed
