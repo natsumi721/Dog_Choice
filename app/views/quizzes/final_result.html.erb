@@ -1,0 +1,21 @@
+<div class="quiz-container">
+  <h1>あなたの得点</h1>
+  
+  <!-- 背景画像の真ん中に得点を表示 -->
+  <div class="result-image-container">
+    <%= image_tag 'all_dog.jpg', class: 'result-background' %>
+    <div class="score-overlay <%= @result_style[:color] %>">
+      <p class="score-text"><%= @correct_count %></p>
+      <p class="score-label">/ <%= @total_questions %>問</p>
+    </div>
+  </div>
+
+  <!-- メッセージカード -->
+  <div class="message-card <%= @result_style[:color] %>">
+    <p class="result-message-text">
+      <%= @message %>
+    </p>
+  </div>
+
+  <%= link_to 'もう一度挑戦', root_path, class: 'choice-button mt-4' %>
+</div>

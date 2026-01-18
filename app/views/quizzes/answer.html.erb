@@ -1,0 +1,17 @@
+<div class="quiz-container">
+  <h1><%= @message %></h1>
+  
+  <div class="text-center my-6">
+    <p class="text-2xl font-bold">
+      現在の得点: <%= @correct_count %>点 / <%= @question_count %>問
+    </p>
+  </div>
+  <% if @is_final_question %>
+    <!-- 10問目の場合は「結果を見る」ボタン -->
+    <%= link_to "結果を見る 🎉", quizzes_final_result_path, class: "choice-button" %>
+  <% else %>
+    <!-- 10問目以外は「次の問題」ボタン -->
+  <%= link_to '次の問題へ', quiz_path, class: 'choice-button' %>
+    <% end %>
+   <%= link_to 'クイズをやめる', root_path, class: 'choice-button mt-4' %>
+</div>
