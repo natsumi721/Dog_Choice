@@ -8,5 +8,4 @@ class Dog < ApplicationRecord
     scope :beginner, -> { where(difficulty: :beginner) }
     scope :intermediate, -> { where(difficulty: :intermediate) }
     scope :advanced, -> { where(difficulty: :advanced) }
-
 end

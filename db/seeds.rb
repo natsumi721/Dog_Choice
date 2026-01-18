@@ -37,13 +37,13 @@ beginner_dogs = [
     { name: "パグ", image: "pug.jpg", difficulty: 0 },
     { name: "ジャック・ラッセル・テリア", image: "jack_russell_terrier.jpg", difficulty: 0 },
     { name: "ペキニーズ", image: "pekingese.jpg", difficulty: 0 },
-    { name: "キャバリア・キング・チャールズ・スパニエル", image: "cavalier_king_charles_spaniel.jpg", difficulty: 0 },
+    { name: "キャバリア・キング・チャールズ・スパニエル", image: "cavalier_king_charles_spaniel.jpg", difficulty: 0 }
 ]
 Dog.create!(beginner_dogs)
 
 # 中級
 intermediate_dogs = [
-    { name:"バーニーズ・マウンテン・ドッグ", image:"bernese_mountain_dog.jpg", difficulty: 1 },
+    { name: "バーニーズ・マウンテン・ドッグ", image: "bernese_mountain_dog.jpg", difficulty: 1 },
     { name: "オーストラリアン・シェパード", image: "australian_shepherd.jpg", difficulty: 1 },
     { name: "グレート・ピレニーズ", image: "great_pyrenees.jpg", difficulty: 1 },
     { name: "ボルゾイ", image: "borzoi.jpg", difficulty: 1 },
@@ -61,7 +61,7 @@ intermediate_dogs = [
     { name: "サモエド", image: "samoyed.jpg", difficulty: 1 },
     { name: "イタリアン・グレーハウンド", image: "italian_greyhound.jpg", difficulty: 1 },
     { name: "ボストン・テリア", image: "boston_terrier.jpg", difficulty: 1 },
-    { name: "ウェスト・ハイランド・ホワイト・テリア", image: "west_highland_white_terrier.jpg", difficulty: 1 },
+    { name: "ウェスト・ハイランド・ホワイト・テリア", image: "west_highland_white_terrier.jpg", difficulty: 1 }
 
 ]
 
@@ -72,7 +72,7 @@ advanced_dogs = [
     { name: "コモンドール", image: "komondor.jpg", difficulty: 2 },
     { name: "アラスカン・マラミュート", image: "alaskan_malamute.jpg", difficulty: 2 },
     { name: "ブリュッセル・グリフォン", image: "brussels_griffon.jpg", difficulty: 2 },
-    { name:"ニューファンドランド", image:"newfoundland.jpg", difficulty: 2 },
+    { name: "ニューファンドランド", image: "newfoundland.jpg", difficulty: 2 },
     { name: "オールド・イングリッシュ・シープドッグ", image: "old_english_sheepdog.jpg", difficulty: 2 },
     { name: "ブリタニー・スパニエル", image: "brittany_spaniel.jpg", difficulty: 2 },
     { name: "キースホンド", image: "keeshond.jpg", difficulty: 2 },
@@ -85,7 +85,7 @@ advanced_dogs = [
     { name: "ボロニーズ", image: "bolognese.jpg", difficulty: 2 },
     { name: "ウェルシュ・テリア", image: "welsh_terrier.jpg", difficulty: 2 },
     { name: "チャイニーズ・クレステッド・ドッグ", image: "chinese_crested_dog.jpg", difficulty: 2 },
-    { name: "ウィペット", image: "whippet.jpg", difficulty: 2 },
+    { name: "ウィペット", image: "whippet.jpg", difficulty: 2 }
 
 ]
 Dog.create!(advanced_dogs)

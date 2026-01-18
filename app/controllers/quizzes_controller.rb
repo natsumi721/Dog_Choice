@@ -1,7 +1,5 @@
 class QuizzesController < ApplicationController
-
   def top
-
   end
 
  def show
@@ -19,9 +17,9 @@ class QuizzesController < ApplicationController
   session[:question_count] ||= 0
   session[:correct_count] ||= 0
   session[:used_dog_ids] ||= []
-  
+
   difficulty = session[:difficulty]
-  
+
   # 10問終わったら結果ページへ
   if session[:question_count].to_i >= 10
     redirect_to quizzes_final_result_path
@@ -56,23 +54,23 @@ class QuizzesController < ApplicationController
     .limit(3)
 
   # 選択肢をシャッフル
-  @choices = [@correct_dog, *@incorrect_dogs].shuffle
+  @choices = [ @correct_dog, *@incorrect_dogs ].shuffle
 
-  @question_count = session[:question_count] + 1  
+  @question_count = session[:question_count] + 1
   @correct_count = session[:correct_count]
 end
 
   def answer
     selected_dog = Dog.find(params[:dog_id])
     correct_dog = Dog.find(params[:correct_dog_id])
-    
+
     # 正解判定
     if selected_dog.id == correct_dog.id
       session[:correct_count] = session[:correct_count].to_i + 1
-      @result = 'correct'
-      @message = '🎉 正解です!'
+      @result = "correct"
+      @message = "🎉 正解です!"
     else
-      @result = 'incorrect'
+      @result = "incorrect"
       @message = "😢 不正解。正解は<br>「#{correct_dog.name}」でした。".html_safe
     end
 
@@ -90,29 +88,29 @@ end
   def final_result
     @correct_count = session[:correct_count].to_i
     @total_questions = 10
-    
+
     # 得点に応じたメッセージ
     @message = case @correct_count
-               when 0..3
-                 'わんわんマスター目指して頑張って！🐶'
-               when 4..6
-                 'もう少し、、、！💪'
-               when 7..9
-                 'あとひと息！！🔥'
-               when 10
-                 'あなたはわんわんマスターです⭐️'
-               end
+    when 0..3
+                 "わんわんマスター目指して頑張って！🐶"
+    when 4..6
+                 "もう少し、、、！💪"
+    when 7..9
+                 "あとひと息！！🔥"
+    when 10
+                 "あなたはわんわんマスターです⭐️"
+    end
 
     # 得点に応じた演出データ
     @result_style = case @correct_count
-                    when 0..3
-                      { color: 'beginner', icon: '🐶', effect: 'tryagain' }
-                    when 4..6
-                      { color: 'good', icon: '💪', effect: 'good' }
-                    when 7..9
-                      { color: 'great', icon: '🔥', effect: 'great' }
-                    when 10
-                      { color: 'perfect', icon: '⭐', effect: 'perfect' }
-                    end
+    when 0..3
+                      { color: "beginner", icon: "🐶", effect: "tryagain" }
+    when 4..6
+                      { color: "good", icon: "💪", effect: "good" }
+    when 7..9
+                      { color: "great", icon: "🔥", effect: "great" }
+    when 10
+                      { color: "perfect", icon: "⭐", effect: "perfect" }
+    end
   end
 end
