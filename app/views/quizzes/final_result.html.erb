@@ -1,36 +1,21 @@
-<div class="result-wrapper <%= @result_style[:effect] %>">
-  <!-- 大きなアイコン表示 -->
-  <div class="result-icon-big">
-    <%= @result_style[:icon] %>
-  </div>
+<div class="quiz-container">
+  <h1>あなたの得点</h1>
   
-  <div class="result-header">
-    <h1 class="result-title">クイズ終了！</h1>
-    <div class="result-decoration">🐾 🐾 🐾</div>
-  </div>
-  
-  <div class="text-center my-8">
-    <!-- スコアカード -->
-    <div class="score-card <%= @result_style[:color] %>">
-      <div class="score-label">あなたのスコア</div>
-      <p class="score-display">
-        <span class="score-number"><%= @correct_count %></span>
-        <span class="score-divider">/</span>
-        <span class="score-total"><%= @total_questions %></span>
-      </p>
-      <div class="score-unit">問正解</div>
-    </div>
-    
-    <!-- メッセージカード -->
-    <div class="message-card <%= @result_style[:color] %>">
-      <p class="result-message-text">
-        <%= @message %>
-      </p>
+  <!-- 背景画像の真ん中に得点を表示 -->
+  <div class="result-image-container">
+    <%= image_tag 'all_dog.jpg', class: 'result-background' %>
+    <div class="score-overlay <%= @result_style[:color] %>">
+      <p class="score-text"><%= @correct_count %></p>
+      <p class="score-label">/ <%= @total_questions %>問</p>
     </div>
   </div>
-  
-  <!-- 次のアクションボタン -->
-  <div class="action-buttons">
-    <%= link_to 'トップに戻る', root_path, class: 'btn btn-home' %>
+
+  <!-- メッセージカード -->
+  <div class="message-card <%= @result_style[:color] %>">
+    <p class="result-message-text">
+      <%= @message %>
+    </p>
   </div>
+
+  <%= link_to 'もう一度挑戦', root_path, class: 'choice-button mt-4' %>
 </div>

@@ -11,7 +11,7 @@ class QuizzesController < ApplicationController
     session[:question_count] = 0
     session[:correct_count] = 0
     session[:used_dog_ids] = []
-    Rails.logger.debug "🆕 新しいゲーム開始: #{params[:difficulty]}"
+    Rails.logger.debug "新しいゲーム開始: #{params[:difficulty]}"
   end
 
   # セッションの初期化（nilの場合のフォールバック）
@@ -66,8 +66,6 @@ end
     selected_dog = Dog.find(params[:dog_id])
     correct_dog = Dog.find(params[:correct_dog_id])
     
-    session[:question_count] = session[:question_count].to_i + 1
-
     # 正解判定
     if selected_dog.id == correct_dog.id
       session[:correct_count] = session[:correct_count].to_i + 1
@@ -75,9 +73,15 @@ end
       @message = '🎉 正解です!'
     else
       @result = 'incorrect'
-      @message = "😢 不正解です。正解は「#{correct_dog.name}」でした。"
+      @message = "😢 不正解。正解は<br>「#{correct_dog.name}」でした。".html_safe
     end
-    
+
+    # 問題数をカウント
+    session[:question_count] = session[:question_count].to_i + 1
+
+    # 10問終わったかどうかをビューに渡す
+    @is_final_question = session[:question_count] >= 10
+
     # 現在の正解数と問題番号を表示用に設定
     @correct_count = session[:correct_count]
     @question_count = session[:question_count]
