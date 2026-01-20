@@ -37,7 +37,8 @@ beginner_dogs = [
     { name: "パグ", image: "pug.jpg", difficulty: 0 },
     { name: "ジャック・ラッセル・テリア", image: "jack_russell_terrier.jpg", difficulty: 0 },
     { name: "ペキニーズ", image: "pekingese.jpg", difficulty: 0 },
-    { name: "キャバリア・キング・チャールズ・スパニエル", image: "cavalier_king_charles_spaniel.jpg", difficulty: 0 }
+    { name: "キャバリア・キング・チャールズ・スパニエル", image: "cavalier_king_charles_spaniel.jpg", difficulty: 0 },
+    { name: "ブルドッグ", image: "bulldog.jpg", difficulty: 0 }
 ]
 Dog.create!(beginner_dogs)
 
@@ -61,7 +62,9 @@ intermediate_dogs = [
     { name: "サモエド", image: "samoyed.jpg", difficulty: 1 },
     { name: "イタリアン・グレーハウンド", image: "italian_greyhound.jpg", difficulty: 1 },
     { name: "ボストン・テリア", image: "boston_terrier.jpg", difficulty: 1 },
-    { name: "ウェスト・ハイランド・ホワイト・テリア", image: "west_highland_white_terrier.jpg", difficulty: 1 }
+    { name: "ウェスト・ハイランド・ホワイト・テリア", image: "west_highland_white_terrier.jpg", difficulty: 1 },
+    { name: "ブルテリア", image: "bull_terrier.jpg", difficulty: 1 },
+    { name: "アメリカン・コッカー・スパニエル", image: "american_cocker_spaniel.jpg", difficulty: 1 }
 
 ]
 
