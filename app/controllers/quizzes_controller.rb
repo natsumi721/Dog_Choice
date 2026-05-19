@@ -33,7 +33,7 @@ class QuizzesController < ApplicationController
   # 正解の犬をランダムに選択
   @correct_dog = condition
     .where(difficulty: Dog.difficulties[difficulty])
-    .order("RANDOM()")
+    .order(Arel.sql("RANDOM()"))
     .first
 
   # 犬が見つからない場合のエラーハンドリング
@@ -50,7 +50,7 @@ class QuizzesController < ApplicationController
   @incorrect_dogs = Dog
     .where(difficulty: Dog.difficulties[difficulty])
     .where.not(id: @correct_dog.id)
-    .order("RANDOM()")
+    .order(Arel.sql("RANDOM()"))
     .limit(3)
 
   # 選択肢をシャッフル
