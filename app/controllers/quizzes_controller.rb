@@ -50,7 +50,7 @@ class QuizzesController < ApplicationController
   @incorrect_dogs = Dog
     .where(difficulty: Dog.difficulties[difficulty])
     .where.not(id: @correct_dog.id)
-    .order(Arel.sql("RANDOM()"))
+    .order(Arel.sql("RANDOM()")) SQLインジェクションの問題
     .limit(3)
 
   # 選択肢をシャッフル
