@@ -29,7 +29,7 @@ group :development, :test do
   # コードスタイルチェック
   gem "rubocop-rails-omakase", require: false
   # 開発・テスト環境用データベース
-  gem "sqlite3", "~> 1.4"
+  gem "sqlite3", "~> 2.9"
 end
 
 group :development do
